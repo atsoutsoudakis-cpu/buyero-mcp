@@ -1,0 +1,8 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.buyero/yacht-intelligence",
+  "description": "Read-only yacht inventory, published buyer requirements and brokerage services from BUYERO.",
+  "version": "1.0.0",
+  "websiteUrl": "https://buyero.io/ai-agents",
+  "remotes": [{"type": "streamable-http", "url": "https://buyero.io/mcp"}]
+}
