@@ -1,0 +1,36 @@
+name: Publish BUYERO MCP
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to official MCP Registry
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install MCP Publisher
+        run: |
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz | tar xz mcp-publisher
+
+      - name: Validate BUYERO
+        run: ./mcp-publisher validate server.json
+
+      - name: Verify domain ownership
+        if: inputs.publish
+        env:
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_PRIVATE_KEY }}
+        run: ./mcp-publisher login dns --domain=buyero.io
+
+      - name: Publish BUYERO
+        if: inputs.publish
+        run: ./mcp-publisher publish server.json
